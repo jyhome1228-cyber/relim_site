@@ -27,8 +27,8 @@ body.relim-story-page{margin:0;background:#fff;color:var(--green);font-family:va
 .relim-story-page .story-skip:focus{transform:none}
 /* Editorial rhythm: four quiet two-column rows, followed by a wide closing image. */
 .story-content{width:min(calc(100% - var(--gutter)*2),var(--container));margin:0 auto;padding:34px 0 104px}
-.story-page-label{margin:0 0 72px;text-align:center;color:#91978c;font-size:11px;letter-spacing:.18em;font-weight:500}
-.story-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(72px,8vw,128px);align-items:center;margin:0;padding:0 0 126px;scroll-margin-top:112px}
+.story-page-label{margin:0 0 clamp(42px,4vw,58px);text-align:center;color:#91978c;font-size:11px;letter-spacing:.18em;font-weight:500}
+.story-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(72px,8vw,128px);align-items:center;margin:0;padding:0 0 clamp(72px,7vw,104px);scroll-margin-top:112px}
 .story-copy{min-width:0;max-width:520px}
 .story-eyebrow{margin:0 0 19px;color:#7a8273;font-size:11px;line-height:1.5;font-weight:500;letter-spacing:.12em}
 .story-number{display:inline-block;margin-right:14px;color:#b0b5a9}

@@ -299,6 +299,8 @@ function initRelimFaq() {
     });
     listElement.querySelectorAll('.faq-answer.is-open').forEach((answer) => {
       answer.classList.remove('is-open');
+      answer.inert = true;
+      answer.setAttribute('aria-hidden', 'true');
     });
   };
 
@@ -311,6 +313,8 @@ function initRelimFaq() {
     if (!isOpen && answer) {
       button.setAttribute('aria-expanded', 'true');
       answer.classList.add('is-open');
+      answer.inert = false;
+      answer.setAttribute('aria-hidden', 'false');
     }
   };
 
@@ -353,6 +357,8 @@ function initRelimFaq() {
     answer.id = `faq-answer-${item.id}`;
     answer.setAttribute('role', 'region');
     answer.setAttribute('aria-label', `${item.question} 답변`);
+    answer.setAttribute('aria-hidden', 'true');
+    answer.inert = true;
 
     const answerInner = document.createElement('div');
     answerInner.className = 'faq-answer-inner';
@@ -391,6 +397,8 @@ function initRelimFaq() {
       clearButton.hidden = !currentQuery;
     }
 
+    if (resetButton) resetButton.hidden = !currentQuery && activeCategory === '전체';
+
     categoriesElement.querySelectorAll('.faq-category').forEach((button) => {
       const active = button.dataset.category === activeCategory;
       button.classList.toggle('is-active', active);
@@ -421,6 +429,21 @@ function initRelimFaq() {
     button.textContent = categoryName;
     button.addEventListener('click', () => selectCategory(categoryName));
     categoriesElement.append(button);
+  });
+
+  categoriesElement.addEventListener('keydown', (event) => {
+    const tabs = [...categoriesElement.querySelectorAll('.faq-category')];
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    let next;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    selectCategory(tabs[next].dataset.category);
+    tabs[next].focus();
   });
 
   popularKeywords.forEach((keyword) => {

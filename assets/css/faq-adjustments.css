@@ -26,3 +26,20 @@
   .faq-search-label{font-size:25px}
   .faq-search-box,#faqSearch{height:60px;min-height:60px}
 }
+/* FAQ search, spacing and keyboard focus — 2026-12-21 QA */
+.faq-page .faq-section{padding-top:clamp(38px,4vw,64px)!important}
+.faq-page .faq-search-panel{padding-bottom:clamp(24px,3vw,36px);border:0;border-bottom:1px solid var(--line);border-radius:0!important}
+.faq-page .faq-search-box{border-radius:0!important;border-bottom:1px solid var(--green)}
+.faq-page .faq-reset{border-radius:0!important}
+.faq-page .faq-search-box:focus-within{border-bottom:2px solid var(--green)}
+.faq-page #faqSearch::placeholder{color:#767f75;opacity:1;font-weight:400}
+.faq-page .faq-category-wrap,.faq-page .faq-result-head{margin-top:clamp(28px,3.5vw,44px)}
+.faq-page .faq-question:focus-visible,.faq-page .faq-category:focus-visible,.faq-page .faq-keyword:focus-visible,.faq-page .faq-reset:focus-visible,.faq-page .faq-search-clear:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.faq-page [hidden]{display:none!important}
+@media(max-width:620px){
+  .faq-page .faq-section{padding-top:32px!important}
+  .faq-page .faq-search-box,.faq-page #faqSearch{height:54px;min-height:54px}
+  .faq-page #faqSearch{font-size:16px;padding-right:34px}
+  .faq-page .faq-search-label{font-size:24px}
+  .faq-page .faq-categories{padding-bottom:5px}
+}

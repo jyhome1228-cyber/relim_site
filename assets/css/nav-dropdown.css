@@ -223,3 +223,16 @@
   .header-book{min-width:132px!important;min-height:42px!important;padding:0 18px!important;font-size:14px!important}
   .nav-dropdown-menu{top:calc(100% - 8px)!important}
 }
+
+/* RE:LIM QA: prevent desktop navigation from overflowing on narrower screens.
+   Keep the existing mobile menu breakpoint and the full desktop design. */
+@media (min-width:901px) and (max-width:1180px){
+  html body .site-header .header-inner{gap:14px!important}
+  html body .site-header.relim-header .header-inner{grid-template-columns:112px minmax(0,1fr) 112px!important}
+  html body .site-header .header-inner .brand-logo{width:112px!important}
+  html body .site-header .header-inner .brand-logo img{width:100%!important}
+  html body .site-header .header-inner .nav{gap:clamp(10px,1.4vw,18px)!important;margin:0!important;min-width:0!important}
+  html body .site-header .header-inner .nav>a,
+  html body .site-header .header-inner .nav-dropdown-toggle{font-size:14px!important;letter-spacing:-.02em!important}
+  html body .site-header .header-inner>.header-book{width:112px!important;min-width:112px!important;padding-inline:10px!important;font-size:13px!important;flex-shrink:0}
+}

@@ -249,9 +249,11 @@ main.page img:not(.home-focus-image):not(.auth-visual>img),
 /* FAQ */
 .faq-question{padding:22px 0;font-size:15px;font-weight:700}
 .faq-answer{padding-bottom:24px}
-.faq-search-box,
-.faq-search-panel,
 .faq-empty{border-radius:var(--relim-radius)}
+/* These are ruled lines, not cards: rounded corners distort the underline. */
+.faq-page .faq-search-box,
+.faq-page .faq-search-panel,
+.faq-page .faq-reset{border-radius:0!important}
 
 /* Gallery */
 .gallery-note{margin-bottom:26px;padding-top:14px;color:var(--relim-text-soft)}
