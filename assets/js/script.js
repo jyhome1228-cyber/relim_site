@@ -82,6 +82,13 @@ function initMapLightbox() {
   const title = modal?.querySelector('[data-map-lightbox-title]');
   const downloadButton = modal?.querySelector('[data-map-download]');
   const albumButton = modal?.querySelector('[data-map-save-album]');
+  const zoomButton = modal?.querySelector('[data-map-zoom]');
+  const mapWrap = modal?.querySelector('.map-lightbox-image-wrap');
+  const setMapZoom = (zoomed) => {
+    mapWrap?.classList.toggle('is-zoomed', zoomed);
+    if (zoomButton) { zoomButton.setAttribute('aria-pressed', String(zoomed)); zoomButton.textContent = zoomed ? '전체 지도 보기' : '지도 확대'; }
+    if (mapWrap && !zoomed) { mapWrap.scrollLeft = 0; mapWrap.scrollTop = 0; }
+  };
   let lastTrigger = null;
   let current = { src: '', title: '', filename: 'relim-map.webp' };
 
@@ -101,6 +108,7 @@ function initMapLightbox() {
       title: trigger.dataset.mapTitle || '지도',
       filename: trigger.dataset.mapFilename || 'relim-map.webp'
     };
+    setMapZoom(false);
     image.src = current.src;
     image.alt = current.title;
     title.textContent = current.title;
@@ -160,6 +168,7 @@ function initMapLightbox() {
   closeButtons.forEach((button) => button.addEventListener('click', closeModal));
   downloadButton?.addEventListener('click', downloadCurrent);
   albumButton?.addEventListener('click', saveToAlbum);
+  zoomButton?.addEventListener('click', () => setMapZoom(zoomButton.getAttribute('aria-pressed') !== 'true'));
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();

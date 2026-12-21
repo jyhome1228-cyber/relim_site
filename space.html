@@ -67,11 +67,13 @@
 .map-lightbox-actions .button{min-height:42px;border-radius:0;cursor:pointer}
 .map-lightbox-help{margin:0 0 22px;color:var(--muted);font-size:11px;line-height:1.65}
 .map-lightbox-image-wrap{width:100%;max-height:calc(100dvh - 220px);overflow:auto;border:1px solid var(--line);background:#f6f7f3}
-.map-lightbox-image-wrap img{display:block;width:100%;height:auto;min-width:900px}
+.map-lightbox-image-wrap img{display:block;width:100%;height:auto;min-width:0}
+.map-lightbox-image-wrap.is-zoomed img{width:180%;min-width:900px;max-width:none}
+.map-lightbox-zoom{min-height:44px;padding:0 14px;margin:0 0 10px;border:1px solid var(--line);background:#fff;color:var(--green);font-size:13px;cursor:pointer}
 @media(max-width:900px){
   .space-map-grid{grid-template-columns:1fr;max-width:none}
   .map-lightbox-head{align-items:flex-start;flex-direction:column;padding-right:52px}
-  .map-lightbox-image-wrap img{min-width:760px}
+  .map-lightbox-image-wrap.is-zoomed img{min-width:760px}
 }
 @media(max-width:620px){
   .room-section{padding-top:34px!important}
@@ -88,7 +90,7 @@
   .map-lightbox-actions .button{width:100%;padding-inline:12px}
   .map-lightbox-help{font-size:10px}
   .map-lightbox-image-wrap{max-height:calc(100dvh - 250px)}
-  .map-lightbox-image-wrap img{min-width:720px}
+  .map-lightbox-image-wrap.is-zoomed img{min-width:720px}
 }
 </style>
 
@@ -145,6 +147,7 @@
       </div>
     </div>
     <p class="map-lightbox-help">모바일의 ‘앨범에 저장’은 공유 메뉴를 열며, 사진 앱의 이미지 저장 기능을 선택할 수 있습니다.</p>
+    <button class="map-lightbox-zoom" type="button" data-map-zoom aria-pressed="false">지도 확대</button>
     <div class="map-lightbox-image-wrap">
       <img src="" alt="" data-map-lightbox-image>
     </div>
@@ -175,6 +178,6 @@
   </div>
   <div class="container footer-bottom"><span>© 2026 RE:LIM. All rights reserved.</span><span>사업자등록번호 220-86-50466</span></div>
 </footer>
-<script src="assets/js/script.js?v=20261002-map2"></script>
+<script src="assets/js/script.js?v=20261221-mobileqa1"></script>
 </body>
 </html>

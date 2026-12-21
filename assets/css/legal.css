@@ -73,3 +73,13 @@
   .legal-aside nav{max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
   .legal-aside nav a{flex:0 0 auto}
 }
+
+/* Mobile QA: prevent wide policy tables and long links expanding the grid track. */
+@media(max-width:900px){
+  .legal-layout{grid-template-columns:minmax(0,1fr)}
+  .legal-layout>*{min-width:0;max-width:100%}
+  .legal-aside nav{min-width:0;flex-wrap:wrap;overflow:visible;width:100%}
+  .legal-aside nav a{min-width:0;max-width:100%;flex:0 1 auto;overflow-wrap:anywhere}
+  .legal-block a,.legal-note{overflow-wrap:anywhere}
+  .legal-table-wrap{min-width:0;max-width:100%;overflow-x:auto}
+}
